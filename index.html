@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />tent="uMrt0xf
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f2ec" />
+  <meta name="description" content="Маркетплейс готовых бизнес-идей, концепций и цифровых продуктов." />
+  <title>ИДЕЯ — маркетплейс бизнес-возможностей</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announcement"><span class="announcement-dot"></span> Новые идеи каждую неделю <span class="announcement-divider">✳</span> Найди проект для своего следующего шага</div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="ИДЕЯ — на главную"><span class="brand-mark">и<span>.</span></span><span class="brand-name">ИДЕЯ</span></a>
+    <nav class="main-nav" aria-label="Главная навигация">
+      <a href="#catalog">Каталог</a>
+      <a href="#how">Как это работает</a>
+      <a href="#about">О платформе</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button favorites-shortcut" id="favoritesShortcut" aria-label="Избранное" title="Избранное"><span class="heart-icon">♡</span><span class="count-badge" id="favoriteCount">0</span></button>
+      <button class="cart-button" id="openCart">Корзина <span class="cart-count" id="cartCount">0</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> МАРКЕТПЛЕЙС ВОЗМОЖНОСТЕЙ</div>
+        <h1>Большие дела<br>начинаются с <em>идеи.</em></h1>
+        <p class="hero-description">Готовые бизнес-концепции, цифровые продукты и идеи с потенциалом. Выбирай направление — мы поможем сделать первый шаг.</p>
+        <div class="hero-buttons">
+          <a class="button button-primary" href="#catalog">Найти свою идею <span>↗</span></a>
+          <a class="text-link" href="#how">Как это работает <span>↓</span></a>
+        </div>
+        <div class="hero-proof">
+          <div class="avatar-stack"><span>А</span><span>М</span><span>И</span><span>+</span></div>
+          <div><strong>Уже выбирают</strong><small>предприниматели и создатели</small></div>
+          <div class="proof-separator"></div>
+          <div class="rating"><span>★★★★★</span><b>4.9/5</b><small>оценка идей</small></div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-label="Иллюстрация бизнес-идеи">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-sticker sticker-top">ТВОЙ СЛЕДУЮЩИЙ ШАГ <b>↗</b></div>
+        <div class="art-main-card">
+          <div class="art-card-head"><span class="live-dot"></span> ИДЕЯ НЕДЕЛИ <span class="art-card-number">№ 024</span></div>
+          <div class="art-flower">✳</div>
+          <div class="art-card-title">Маленький<br>бренд.<br><i>Большая</i><br>история.</div>
+          <div class="art-card-bottom"><span>CREATIVE BUSINESS</span><span>2026 ↗</span></div>
+        </div>
+        <div class="floating-note note-one"><span class="note-icon">↗</span><span><b>Низкий порог входа</b><small>Начни с малого</small></span></div>
+        <div class="floating-note note-two"><span class="note-icon note-icon-yellow">✳</span><span><b>Идея + план</b><small>Всё в одном месте</small></span></div>
+        <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+      </div>
+      <div class="hero-bottom-label"><span>01 / 03</span><span class="label-line"></span><span>ОТ МЫСЛИ К ДЕЙСТВИЮ</span></div>
+    </section>
+
+    <section class="ticker" aria-label="Категории"><div class="ticker-track"><span>БИЗНЕС-ИДЕИ ✳</span><span>ЦИФРОВЫЕ ПРОДУКТЫ ✳</span><span>СТАРТАПЫ ✳</span><span>КРЕАТИВНЫЕ ПРОЕКТЫ ✳</span><span>БИЗНЕС-ИДЕИ ✳</span><span>ЦИФРОВЫЕ ПРОДУКТЫ ✳</span><span>СТАРТАПЫ ✳</span><span>КРЕАТИВНЫЕ ПРОЕКТЫ ✳</span></div></section>
+
+    <section class="section-wrap catalog-section" id="catalog">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> ВЫБИРАЙ И СОЗДАВАЙ</div><h2>Идеи с <em>потенциалом.</em></h2></div>
+        <p>Не просто вдохновение. Концепции, которые можно изучить, адаптировать и превратить в настоящий проект.</p>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="filter-tabs" id="filterTabs" role="group" aria-label="Фильтр по категориям">
+          <button class="filter-tab active" data-category="all">Все идеи <span>08</span></button>
+          <button class="filter-tab" data-category="online">Онлайн-бизнес</button>
+          <button class="filter-tab" data-category="services">Услуги</button>
+          <button class="filter-tab" data-category="creative">Креатив</button>
+          <button class="filter-tab" data-category="offline">Оффлайн</button>
+        </div>
+        <div class="catalog-tools">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Найти идею..." autocomplete="off"><kbd>⌘ K</kbd></label>
+          <select id="sortSelect" aria-label="Сортировка"><option value="popular">Сначала популярные</option><option value="price-low">Сначала дешевле</option><option value="price-high">Сначала дороже</option><option value="new">Сначала новинки</option></select>
+        </div>
+      </div>
+
+      <div class="results-line"><span id="resultsCount">Показано 8 идей</span><span class="results-note"><span class="live-dot"></span> Все идеи доступны сразу после покупки</span></div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><div>⌕</div><h3>Пока ничего не нашли</h3><p>Попробуй изменить запрос или выбрать другую категорию.</p><button class="button button-dark" id="resetFilters">Сбросить фильтры</button></div>
+      <div class="catalog-bottom"><span>ПОКАЗАНЫ ИДЕИ, КОТОРЫЕ МОГУТ СТАТЬ ТВОИМ ДЕЛОМ</span><span class="catalog-bottom-line"></span><a href="#how">Узнать больше ↗</a></div>
+    </section>
+
+    <section class="manifesto" id="about">
+      <div class="manifesto-shape">✳</div>
+      <div class="manifesto-content"><div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> НАЧИНАЕТСЯ С ТЕБЯ</div><h2>Не жди идеального<br>момента. <em>Создай его.</em></h2><p>У каждого большого бизнеса когда-то была только одна вещь — идея. Найди свою, добавь смелости и преврати её в историю.</p><a class="button button-light" href="#catalog">Выбрать идею <span>↗</span></a></div>
+      <div class="manifesto-side"><div class="manifesto-number">∞</div><div class="manifesto-caption">ВОЗМОЖНОСТИ<br>НЕ ЗАКАНЧИВАЮТСЯ</div></div>
+    </section>
+
+    <section class="section-wrap how-section" id="how">
+      <div class="section-heading how-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ПРОСТО И ПОНЯТНО</div><h2>От идеи до <em>старта.</em></h2></div><p>Никакой магии. Только понятные шаги, которые помогают перейти от интереса к действию.</p></div>
+      <div class="steps-grid">
+        <article class="step-card"><div class="step-top"><span>01</span><span class="step-symbol">⌕</span></div><h3>Выбери направление</h3><p>Изучи каталог, сравни концепции и найди ту, которая совпадает с твоими интересами.</p><div class="step-line"></div></article>
+        <article class="step-card"><div class="step-top"><span>02</span><span class="step-symbol">↗</span></div><h3>Изучи материалы</h3><p>Посмотри описание, аудиторию, модель заработка и первые шаги для запуска.</p><div class="step-line"></div></article>
+        <article class="step-card"><div class="step-top"><span>03</span><span class="step-symbol">✳</span></div><h3>Запусти свой проект</h3><p>Адаптируй идею под себя, проверь спрос и постепенно развивай собственный бизнес.</p><div class="step-line"></div></article>
+      </div>
+    </section>
+
+    <section class="newsletter section-wrap">
+      <div class="newsletter-icon">✳</div><div class="newsletter-copy"><div class="eyebrow"><span class="eyebrow-line"></span> ИДЕИ НЕ ДОЛЖНЫ ЖДАТЬ</div><h2>Пусть вдохновение<br><em>приходит первым.</em></h2><p>Подпишись на обновления — будем присылать новые идеи и полезные материалы.</p></div>
+      <form class="newsletter-form" id="newsletterForm"><label for="emailInput">ТВОЯ ПОЧТА</label><div class="newsletter-input-row"><input type="email" id="emailInput" placeholder="hello@example.com" required><button type="submit" aria-label="Подписаться">↗</button></div><small id="newsletterMessage">Никакого спама. Только полезные идеи.</small></form>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-top"><a class="brand brand-footer" href="#top"><span class="brand-mark">и<span>.</span></span><span class="brand-name">ИДЕЯ</span></a><p>Место, где хорошие идеи<br>находят своих людей.</p><div class="footer-links"><a href="#catalog">Каталог</a><a href="#how">Как это работает</a><a href="mailto:hello@ideya.example">Связаться</a></div><a class="back-top" href="#top">Наверх ↑</a></div><div class="footer-bottom"><span>© 2026 ИДЕЯ. ДЕМО-ПЛАТФОРМА.</span><span>СДЕЛАНО ДЛЯ ТЕХ, КТО ДЕЙСТВУЕТ ✳</span></div></footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="closeModal" aria-label="Закрыть">×</button><div id="modalContent"></div></section>
+  </div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Корзина" aria-hidden="true"><div class="drawer-head"><div><span class="eyebrow"><span class="eyebrow-line"></span> ТВОЙ ВЫБОР</span><h2>Корзина <span id="drawerCount">(0)</span></h2></div><button class="modal-close" id="closeCart" aria-label="Закрыть">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-footer" id="cartFooter"><div class="cart-total"><span>Итого</span><strong id="cartTotal">0 ₽</strong></div><button class="button button-primary checkout-button" id="checkoutButton">Перейти к оформлению <span>↗</span></button><small>Демонстрационный режим: оплата на сайте не подключена.</small></div></aside>
+  <div class="drawer-scrim" id="drawerScrim"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
