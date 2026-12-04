@@ -48,3 +48,115 @@ $('#newsletterForm').addEventListener('submit',e=>{e.preventDefault();$('#newsle
 $('#menuToggle').addEventListener('click',()=>{$('.main-nav').classList.toggle('open')});$$('.main-nav a').forEach(a=>a.addEventListener('click',()=>$('.main-nav').classList.remove('open')));
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#searchInput').focus()}if(e.key==='Escape'){closeProduct();closeCart()}});
 renderProducts();updateCounts();
+
+
+// IDEA atmosphere: cursor light, tiny sparks in open space, hero parallax and reveals.
+(() => {
+  const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ambient = document.getElementById('ambientLight');
+  const sparkLayer = document.getElementById('pointerSparkLayer');
+
+  if (finePointer && !reducedMotion && ambient && sparkLayer) {
+    let pointerFrame = 0;
+    let lastSparkAt = 0;
+    let lastSparkX = 0;
+    let lastSparkY = 0;
+
+    const createSpark = (x, y) => {
+      if (sparkLayer.childElementCount > 13) return;
+      const spark = document.createElement('span');
+      spark.className = 'pointer-spark';
+      spark.textContent = Math.random() > .52 ? '✳' : '✦';
+      spark.style.left = `${x}px`;
+      spark.style.top = `${y}px`;
+      spark.style.setProperty('--spark-dx', `${Math.round((Math.random() - .5) * 42)}px`);
+      spark.style.setProperty('--spark-dy', `${Math.round(-12 - Math.random() * 32)}px`);
+      spark.style.setProperty('--spark-size', `${8 + Math.round(Math.random() * 6)}px`);
+      spark.style.setProperty('--spark-color', Math.random() > .58 ? '#354fe5' : '#9aaf36');
+      sparkLayer.appendChild(spark);
+      window.setTimeout(() => spark.remove(), 820);
+    };
+
+    document.addEventListener('pointermove', (event) => {
+      if (pointerFrame) cancelAnimationFrame(pointerFrame);
+      pointerFrame = requestAnimationFrame(() => {
+        document.body.style.setProperty('--pointer-x', `${event.clientX}px`);
+        document.body.style.setProperty('--pointer-y', `${event.clientY}px`);
+      });
+
+      const occupied = event.target.closest(
+        'a, button, input, select, textarea, [role="button"], .product-card, .step-card, .art-main-card, .floating-note, .filter-tab, .search-box, .newsletter-form, .ticker, .main-nav, .header-actions, h1, h2, h3, p, .eyebrow, .brand, .hero-proof'
+      );
+      const overOpenSpace = !occupied;
+      document.body.classList.toggle('is-over-empty', overOpenSpace);
+
+      if (overOpenSpace) {
+        const now = performance.now();
+        const dx = event.clientX - lastSparkX;
+        const dy = event.clientY - lastSparkY;
+        if (now - lastSparkAt > 72 && (dx * dx + dy * dy) > 720) {
+          createSpark(event.clientX, event.clientY);
+          lastSparkAt = now;
+          lastSparkX = event.clientX;
+          lastSparkY = event.clientY;
+        }
+      }
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', () => {
+      document.body.classList.remove('is-over-empty');
+    });
+
+    // A restrained 3D response on the hero illustration.
+    const heroArt = document.querySelector('.hero-art');
+    if (heroArt) {
+      heroArt.addEventListener('pointermove', (event) => {
+        const rect = heroArt.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        heroArt.style.setProperty('--hero-rotate-y', `${(x * 5).toFixed(2)}deg`);
+        heroArt.style.setProperty('--hero-rotate-x', `${(-y * 4).toFixed(2)}deg`);
+      }, { passive: true });
+      heroArt.addEventListener('pointerleave', () => {
+        heroArt.style.setProperty('--hero-rotate-y', '0deg');
+        heroArt.style.setProperty('--hero-rotate-x', '0deg');
+      });
+    }
+
+    // Gentle magnetic movement for primary calls to action.
+    document.querySelectorAll('.button').forEach((button) => {
+      button.addEventListener('pointermove', (event) => {
+        const rect = button.getBoundingClientRect();
+        const x = event.clientX - rect.left - rect.width / 2;
+        const y = event.clientY - rect.top - rect.height / 2;
+        button.style.setProperty('--mag-x', `${(x * .055).toFixed(2)}px`);
+        button.style.setProperty('--mag-y', `${(y * .08).toFixed(2)}px`);
+      }, { passive: true });
+      button.addEventListener('pointerleave', () => {
+        button.style.setProperty('--mag-x', '0px');
+        button.style.setProperty('--mag-y', '0px');
+      });
+    });
+  }
+
+  // Reveal selected content as it enters the viewport.
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    const targets = document.querySelectorAll(
+      '.section-heading, .step-card, .newsletter-copy, .newsletter-form, .manifesto-content, .manifesto-side, .catalog-bottom'
+    );
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12, rootMargin: '0px 0px -28px 0px' });
+
+    targets.forEach((element) => {
+      element.classList.add('reveal-on-scroll');
+      revealObserver.observe(element);
+    });
+  }
+})();
